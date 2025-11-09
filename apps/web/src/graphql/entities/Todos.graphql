@@ -1,0 +1,25 @@
+query GetTodos {
+  todos {
+    id
+    title
+    completed
+    createdAt
+  }
+}
+mutation CreateTodo($title: String!) {
+  createTodo(title: $title) {
+    id
+    title
+    completed
+    createdAt
+  }
+}
+mutation ToggleTodo($id: ID!) {
+  toggleTodo(id: $id) {
+    id
+    completed
+  }
+}
+mutation DeleteTodo($id: ID!) {
+  deleteTodo(id: $id)
+}

@@ -1,0 +1,43 @@
+{
+  "name": "jot-it",
+  "version": "1.0.0",
+  "main": "index.js",
+  "license": "MIT",
+  "devDependencies": {
+    "@graphql-codegen/cli": "5.0.7",
+    "@graphql-codegen/client-preset": "4.8.3",
+    "@graphql-codegen/introspection": "4.0.3",
+    "@graphql-codegen/typescript-react-apollo": "^4.3.3",
+    "@types/node": "^24.0.13",
+    "concurrently": "^9.2.0",
+    "nodemon": "^3.1.10",
+    "tsx": "^4.20.3",
+    "typescript": "^5.8.3"
+  },
+  "dependencies": {
+    "@apollo/server": "^4.12.2",
+    "@as-integrations/express5": "^1.1.1",
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/icons-material": "^7.2.0",
+    "@mui/material": "^7.2.0",
+    "@mui/styled-engine": "^7.2.0",
+    "@prisma/client": "^6.11.1",
+    "body-parser": "^2.2.0",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "graphql": "^16.11.0",
+    "pg": "^8.16.3",
+    "prisma": "^6.11.1"
+  },
+  "scripts": {
+    "dev:api": "nodemon --watch apps/api/src --exec tsx apps/api/src/index.ts",
+    "dev:web": "yarn --cwd apps/web dev",
+    "dev": "concurrently \"yarn dev:api\" \"yarn dev:web\"",
+    "codegen": "graphql-codegen --config codegen.ts",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:generate": "prisma generate",
+    "prisma:studio": "prisma studio"
+
+  }
+}
